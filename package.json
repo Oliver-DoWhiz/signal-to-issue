@@ -1,0 +1,11 @@
+{
+  "name": "signal-to-issue",
+  "private": false,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test src/analysis.test.js",
+    "check": "node --test src/analysis.test.js"
+  }
+}
