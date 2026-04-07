@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal-to-Issue</title>
+    <meta
+      name="description"
+      content="Turn chaotic product feedback into evidence-backed GitHub issues."
+    />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Signal-to-Issue</p>
+          <h1>Turn chaotic product feedback into evidence-backed GitHub issues.</h1>
+          <p class="hero-text">
+            Paste GitHub issues, interview notes, support tickets, or community chatter.
+            Signal-to-Issue deduplicates requests, clusters demand, surfaces proof, and
+            drafts issues a maintainer can ship.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" id="analyze-feedback">
+              Analyze feedback
+            </button>
+            <button class="ghost-button" type="button" id="load-demo">Load demo dataset</button>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="signal-score">
+            <span>Release status</span>
+            <strong id="release-status">Strong release candidate</strong>
+          </div>
+          <div class="hero-metrics">
+            <article>
+              <span>Signals scanned</span>
+              <strong id="metric-signals">0</strong>
+            </article>
+            <article>
+              <span>Duplicate requests collapsed</span>
+              <strong id="metric-duplicates">0</strong>
+            </article>
+            <article>
+              <span>Issues drafted</span>
+              <strong id="metric-issues">0</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pipeline-strip" aria-label="workflow">
+        <div>1. Ingest feedback</div>
+        <div>2. Deduplicate patterns</div>
+        <div>3. Rank by momentum</div>
+        <div>4. Ship GitHub issues</div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="input-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Ingest</p>
+              <h2>Feedback intake</h2>
+            </div>
+            <span class="file-chip" id="active-file-name">demo-feedback.json</span>
+          </div>
+
+          <p class="panel-copy">
+            Supports JSON arrays, CSV with <code>title</code> and <code>body</code>, or plain
+            paragraph blocks.
+          </p>
+
+          <div class="import-actions">
+            <label class="ghost-button file-button">
+              Import file
+              <input type="file" id="file-input" accept=".json,.csv,.txt" />
+            </label>
+            <button class="ghost-button" type="button" id="clear-feedback">Clear</button>
+          </div>
+
+          <label class="textarea-wrap">
+            <textarea id="feedback-input" spellcheck="false"></textarea>
+          </label>
+
+          <div class="hint-grid">
+            <article>
+              <span>JSON</span>
+              <p>[{ source, title, body, author, role, votes, tags }]</p>
+            </article>
+            <article>
+              <span>CSV</span>
+              <p>source,title,body,author,role,votes,tags</p>
+            </article>
+            <article>
+              <span>Text</span>
+              <p>Separate each feedback entry with a blank line.</p>
+            </article>
+          </div>
+
+          <p class="error-banner" id="parse-error" hidden></p>
+          <button class="primary-button full-width" type="button" id="analyze-feedback-bottom">
+            Run signal analysis
+          </button>
+        </section>
+
+        <section class="analysis-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Demand map</p>
+              <h2>Clustered requests</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="ghost-button" type="button" id="export-markdown">Export markdown</button>
+              <button class="ghost-button" type="button" id="export-json">Export JSON</button>
+            </div>
+          </div>
+
+          <section class="insight-summary" id="insight-summary"></section>
+          <section class="bullet-summary" id="bullet-summary"></section>
+          <div class="cluster-list" id="cluster-list"></div>
+        </section>
+      </section>
+
+      <section class="issue-panel" id="issue-panel"></section>
+
+      <section class="roadmap-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Build plan</p>
+            <h2>How this becomes an open-source wedge</h2>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <article>
+            <span>Stage 1</span>
+            <h3>Local signal engine</h3>
+            <p>Import raw feedback, cluster demand, preserve evidence, and draft issues.</p>
+          </article>
+          <article>
+            <span>Stage 2</span>
+            <h3>GitHub sync</h3>
+            <p>Pull issues and discussions directly, then push approved drafts to a repo.</p>
+          </article>
+          <article>
+            <span>Stage 3</span>
+            <h3>Team inboxes</h3>
+            <p>Add Slack, Discord, interview transcript, and support connector ingestion.</p>
+          </article>
+          <article>
+            <span>Stage 4</span>
+            <h3>Weekly product digest</h3>
+            <p>Publish a shareable summary for maintainers, PMs, and founders each Friday.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="notice-toast" id="notice-toast" hidden></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
